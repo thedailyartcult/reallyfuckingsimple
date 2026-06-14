@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Really Fucking Simple — Podcast</title>
+  
+  <!-- Typography Imports -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------------------------------------------------------------------
+       Design Tokens & CSS Variables
+       --------------------------------------------------------------------- */
+    :root {
+      /* Colors */
+      --primary: #000000;
+      --secondary: #FFFFFF;
+      --accent: #FF3B00;
+      --neutral: #F0EDE8;
+      --surface: #FFFFFF;
+      --surface-alt: #F0EDE8;
+      --on-surface: #0A0A0A;
+      --on-surface-muted: #4A4A4A;
+      --rule: #0A0A0A;
+      --border: #0A0A0A;
+      --muted: #767676;
+      --error: #FF3B00;
+
+      /* Spacing */
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 32px;
+      --space-lg: 64px;
+      --space-xl: 128px;
+      --gutter: 24px;
+      --column-gap: 40px;
+
+      /* Border weights */
+      --border-hairline: 1px solid var(--border);
+      --border-rule: 2px solid var(--border);
+      --border-thick: 4px solid var(--border);
+      --border-section-rule: 6px solid var(--border);
+      --border-accent-rule: 4px solid var(--accent);
+    }
+
+    /* ---------------------------------------------------------------------
+       Base Styles & Reset
+       --------------------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--secondary);
+      color: var(--on-surface);
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 16px;
+      line-height: 26px;
+      padding-bottom: 80px; /* Space for the sticky player */
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---------------------------------------------------------------------
+       Typography Utility Classes
+       --------------------------------------------------------------------- */
+    .headline-display {
+      font-family: "Playfair Display", serif;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 72px;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .headline-xl {
+      font-family: "Playfair Display", serif;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 52px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .headline-lg {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 36px;
+      letter-spacing: -0.01em;
+    }
+
+    .headline-md {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 28px;
+      letter-spacing: 0px;
+    }
+
+    .headline-sm {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .body-lg {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 28px;
+    }
+
+    .body-md {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 26px;
+    }
+
+    .body-sm {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+    }
+
+    .label-lg {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .label-md {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .label-sm {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ---------------------------------------------------------------------
+       Layout Structure (Container and Newspaper Grid)
+       --------------------------------------------------------------------- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* Masthead Layout */
+    .masthead {
+      background-color: var(--surface);
+      border-bottom: var(--border-section-rule);
+      padding: var(--space-sm) 0;
+    }
+
+    .masthead-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-md);
+      list-style: none;
+    }
+
+    .nav-links a {
+      transition: color 0.1s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Section Header component */
+    .section-header {
+      border-top: var(--border-section-rule);
+      border-bottom: var(--border-hairline);
+      padding: var(--space-xs) 0;
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Grid Layouts */
+    .layout-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--column-gap);
+    }
+
+    @media (min-width: 768px) {
+      .layout-columns {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       Components
+       --------------------------------------------------------------------- */
+
+    /* Buttons */
+    .btn {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 2px solid var(--border);
+      padding: 14px 24px;
+      height: 48px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.1s ease, color 0.1s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--secondary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--neutral);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface);
+      padding: 0;
+      height: auto;
+      border: none;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* Play Button Shape Exception */
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      background-color: var(--accent);
+      color: var(--secondary);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: transform 0.1s ease;
+    }
+    .play-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface);
+      color: var(--on-surface);
+      border: var(--border-hairline);
+      padding: var(--space-md);
+    }
+
+    .card-alt {
+      background-color: var(--neutral);
+      color: var(--on-surface);
+      border: var(--border-hairline);
+      padding: var(--space-md);
+    }
+
+    .card-featured {
+      background-color: var(--primary);
+      color: var(--secondary);
+      padding: var(--space-md);
+      border: none;
+    }
+
+    /* Form Fields */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-text {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 16px;
+      color: var(--on-surface);
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px 16px;
+      outline: none;
+    }
+
+    .input-text:focus {
+      border-color: var(--accent);
+    }
+
+    .input-text::placeholder {
+      color: var(--muted);
+    }
+
+    /* Episode Cards (Horizontal rows) */
+    .episode-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .episode-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      padding: var(--space-md) 0;
+      border-top: var(--border-rule);
+      gap: var(--space-sm);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .episode-row {
+        grid-template-columns: 80px 1fr auto;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Episode outline text element */
+    .episode-number-bg {
+      font-family: "Playfair Display", serif;
+      font-size: 120px;
+      font-weight: 900;
+      line-height: 100px;
+      letter-spacing: -0.05em;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--border);
+      opacity: 0.15;
+      position: absolute;
+      left: 0;
+      top: 10px;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .episode-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .episode-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      color: var(--on-surface-muted);
+    }
+
+    .episode-action {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Category Chips */
+    .chip-container {
+      display: flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .chip {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+    .chip-active {
+      background-color: var(--primary);
+      color: var(--secondary);
+    }
+
+    /* Sticky Bottom Player */
+    .sticky-player {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--primary);
+      color: var(--secondary);
+      z-index: 1000;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      background-color: var(--muted);
+      height: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .progress-bar-fill {
+      background-color: var(--accent);
+      height: 100%;
+      width: 32%; /* Visual representation of current playhead */
+    }
+
+    .player-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 77px; /* Under the 80px limit */
+      padding: 0 var(--gutter);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .player-title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--accent);
+      color: var(--secondary);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <h1 class="headline-display">REALLY FUCKING SIMPLE</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="label-lg">EPISODES</a></li>
+          <li><a href="#" class="label-lg">MANIFESTO</a></li>
+          <li><a href="#" class="label-lg">ARCHIVE</a></li>
+          <li><a href="#" class="label-lg">NEWSLETTER</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Top Highlights Section -->
+    <div class="layout-columns" style="margin-top: var(--space-md);">
+      
+      <!-- Featured Column (Left) -->
+      <div>
+        <div class="card-featured">
+          <div class="live-badge" style="margin-bottom: var(--space-sm);">FEATURED RECORDING</div>
+          <h2 class="headline-xl" style="margin-bottom: var(--space-xs);">SPECIAL: THE BLUNT TRUTH ABOUT PRODUCT DESIGN</h2>
+          <p class="body-lg" style="margin-bottom: var(--space-md); color: var(--neutral);">
+            An uncompromising post-mortem on user-experience theater, fake agility, and how interface decoration is used to hide systemic product failure.
+          </p>
+          <div style="display: flex; gap: var(--space-sm); align-items: center;">
+            <button class="play-btn">▶</button>
+            <span class="label-lg">LISTEN NOW — 48 MIN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Column (Right / Newsletter & Meta) -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        
+        <!-- Alt Card with Newsletter Sign Up -->
+        <div class="card-alt">
+          <h3 class="headline-md" style="margin-bottom: var(--space-xs);">NO BULLSHIT IN YOUR INBOX</h3>
+          <p class="body-sm" style="margin-bottom: var(--space-md); color: var(--on-surface-muted);">
+            We don't send weekly roundups or corporate advice. We send raw transcripts and aggressive technical observations whenever we have them.
+          </p>
+          <form class="form-group" onsubmit="event.preventDefault();">
+            <input type="email" class="input-text" placeholder="YOUR EMAIL ADDRESS" required>
+            <button class="btn btn-primary" type="submit">SUBSCRIBE</button>
+          </form>
+        </div>
+
+        <!-- Meta System Info Card -->
+        <div class="card">
+          <h3 class="label-lg" style="margin-bottom: var(--space-xs);">BROADCAST META</h3>
+          <p class="body-sm" style="color: var(--on-surface-muted);">
+            Broadcasting weekly. Direct-to-source audio engineering. Zero editorial filter. Zero corporate sponsor integrations.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section Header for Episode Feed -->
+    <div class="section-header">
+      <div class="headline-sm">ARCHIVED DISPATCHES</div>
+    </div>
+
+    <!-- Category Filter Chips -->
+    <div class="chip-container">
+      <button class="chip chip-active">ALL AUDIO</button>
+      <button class="chip">THE WEB</button>
+      <button class="chip">CULTURE</button>
+      <button class="chip">CODE</button>
+    </div>
+
+    <!-- Episode Feed List -->
+    <div class="episode-list">
+
+      <!-- Episode 03 -->
+      <article class="episode-row">
+        <!-- Huge outline background text -->
+        <div class="episode-number-bg">03</div>
+        
+        <!-- Spacer column representing the 80px block on desktop layouts -->
+        <div>
+          <span class="label-lg" style="color: var(--muted); display: block; padding-top: 4px;">EP_03</span>
+        </div>
+
+        <!-- Main text content -->
+        <div class="episode-content">
+          <h3 class="headline-lg">THE DEATH OF THE SEAMLESS EXPERIENCE</h3>
+          <div class="episode-meta">
+            <span class="label-md">GUEST: A. CHATTERJEE</span>
+            <span class="label-md">SYSTEM: WEB DECAY</span>
+          </div>
+          <p class="body-sm" style="color: var(--on-surface-muted);">
+            Why every interaction wrapper wants to turn the user into a passive consumer. A critical discussion on returning intentional friction to human systems.
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="episode-action">
+          <button class="play-btn">▶</button>
+          <span class="label-md" style="white-space: nowrap; color: var(--on-surface-muted);">34:12</span>
+          <button class="btn btn-ghost">TRANSCRIPT</button>
+        </div>
+      </article>
+
+      <!-- Episode 02 -->
+      <article class="episode-row">
+        <div class="episode-number-bg">02</div>
+        <div>
+          <span class="label-lg" style="color: var(--muted); display: block; padding-top: 4px;">EP_02</span>
+        </div>
+        <div class="episode-content">
+          <h3 class="headline-lg">OUT-INTELLIGENCING THE ALGORITHM</h3>
+          <div class="episode-meta">
+            <span class="label-md">GUEST: K. SATO</span>
+            <span class="label-md">SYSTEM: EXPOSURE ARCHIVES</span>
+          </div>
+          <p class="body-sm" style="color: var(--on-surface-muted);">
+            An operational manual on building analog networks inside highly targeted feed infrastructures. How to step outside of recommendation matrices.
+          </p>
+        </div>
+        <div class="episode-action">
+          <button class="play-btn">▶</button>
+          <span class="label-md" style="white-space: nowrap; color: var(--on-surface-muted);">51:04</span>
+          <button class="btn btn-ghost">TRANSCRIPT</button>
+        </div>
+      </article>
+
+      <!-- Episode 01 -->
+      <article class="episode-row">
+        <div class="episode-number-bg">01</div>
+        <div>
+          <span class="label-lg" style="color: var(--muted); display: block; padding-top: 4px;">EP_01</span>
+        </div>
+        <div class="episode-content">
+          <h3 class="headline-lg">BRUTALIST MANIFESTO ON UNFILTERED NOISE</h3>
+          <div class="episode-meta">
+            <span class="label-md">GUEST: SOLO BROADCAST</span>
+            <span class="label-md">SYSTEM: METRIC DEATH</span>
+          </div>
+          <p class="body-sm" style="color: var(--on-surface-muted);">
+            The inaugural document of Really Fucking Simple. Why visual decoration acts as a security blanket for weak ideas. Setting structural expectations.
+          </p>
+        </div>
+        <div class="episode-action">
+          <button class="play-btn">▶</button>
+          <span class="label-md" style="white-space: nowrap; color: var(--on-surface-muted);">22:45</span>
+          <button class="btn btn-ghost">TRANSCRIPT</button>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- Sticky Bottom Player -->
+  <div class="sticky-player">
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill"></div>
+    </div>
+    <div class="player-inner">
+      <div class="player-info">
+        <button class="play-btn" style="width: 36px; height: 36px; font-size: 10px;">||</button>
+        <div class="player-title-text">
+          <div class="label-lg">NOW PLAYING: EP_03 THE DEATH OF THE SEAMLESS EXPERIENCE</div>
+          <div class="label-sm" style="color: var(--muted);">WITH GUEST A. CHATTERJEE</div>
+        </div>
+      </div>
+      <div class="player-controls">
+        <span class="label-sm">11:03 / 34:12</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
